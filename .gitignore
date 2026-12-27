@@ -1,0 +1,6 @@
+# Made by the tests; can be regenerated
+dev/screenshots/
+dev/logs/
+dev/tmp/
+
+.DS_Store

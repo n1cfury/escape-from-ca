@@ -1,0 +1,8 @@
+const S=`EFCA.scene.getScene('Stage')`, W=+process.env.W;
+export default async function(H){ await H.sleep(1200); await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:5});1`); await H.sleep(1500);
+ await H.ev(`(()=>{const s=${S};window.L={help:{},max:0,left:0,right:0};s.waymos=[];s.waveIdx=${W};s.camX=s.cfg.waves[${W}].at;s.player.x=s.camX+450;setInterval(()=>{if(!s.scene.isActive())return;s.player.hp=100;L.max=Math.max(L.max,s.aliveCount());for(const e of s.enemies)if(!e.boss&&e.alive){if(!e.b){e.b=performance.now();L.help[e.type]=(L.help[e.type]||0)+1;e.x<s.camX+480?L.left++:L.right++}else if(performance.now()-e.b>4000)s.hitEnemy(e,999,1,true,true)}},50);return 1})()`);
+ for(let i=0;i<260;i++){await H.sleep(100);if(await H.ev('L.left+L.right')>1)break;} await H.sleep(600); await H.shot('x_h'+W); console.log(await H.ev(S+'.bossEnt.name'),await H.ev('JSON.stringify(L)'));
+ const st=()=>H.ev(`(()=>{const s=${S},b=s.bossEnt;return Math.round(b.hp)+'/'+b.maxHp+' drops '+s.hazards.filter(h=>h.pickup).length})()`);
+ await H.ev(`(()=>{const b=${S}.bossEnt;${S}.hitEnemy(b,b.maxHp*0.6,1,false,false);return 1})()`); await H.sleep(1200); console.log(' dropped',await st()); await H.shot('x_p'+W);
+ for(let i=0;i<120;i++){await H.sleep(100);if((await H.ev(S+'.hazards.filter(h=>h.pickup).length'))===0)break;} console.log(' touched',await st()); await H.sleep(300);
+ await H.ev(`(()=>{const s=${S};s.hitEnemy(s.bossEnt,9999,1,true,true);return 1})()`); await H.sleep(2600); console.log(' after KO alive',await H.ev(S+'.aliveCount()'),'locked',await H.ev(S+'.locked'),'next wave',await H.ev(S+'.waveIdx')); }

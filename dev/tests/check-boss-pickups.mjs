@@ -1,0 +1,8 @@
+const S=`EFCA.scene.getScene('Stage')`, ST=+process.env.STAGE;
+export default async function(H){ await H.sleep(1200);
+ for(const mode of ['touch','smash']){ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:${ST}});1`); await H.sleep(2600); if(mode==='touch')await H.shot('z_bg'+ST);
+  await H.ev(`(()=>{const s=${S};s.waymos=[];s.waveIdx=4;s.camX=s.cfg.waves[4].at;s.player.x=s.camX+200;clearInterval(window.I);window.I=setInterval(()=>{s.player.hp=100;s.enemies.forEach(e=>{if(!e.boss&&e.alive)s.hitEnemy(e,999,1,true,true)})},100);return 1})()`); await H.sleep(5000);
+  const st=()=>H.ev(`(()=>{const s=${S},b=s.bossEnt;return b?b.type+' hp '+Math.round(b.hp)+'/'+b.maxHp+' drops '+s.hazards.filter(h=>h.pickup).length:'-'})()`);
+  await H.ev(`(()=>{const s=${S},b=s.bossEnt;s.hitEnemy(b,b.maxHp*0.6,1,false,false);return 1})()`); await H.sleep(1150); console.log(mode,'dropped:',await st()); await H.shot('z_p'+ST+mode);
+  if(mode==='smash'){ for(let i=0;i<3;i++){ await H.ev(`(()=>{const s=${S},h=s.hazards.find(h=>h.pickup),p=s.player;s.bossEnt.state='special';s.bossEnt.sp='wait';s.bossEnt.t=0;s.bossEnt.waitMs=4000;if(h){p.x=h.x-50;p.y=h.y;p.face=1;p.state='idle';p.inv=900}return 1})()`); await H.tap('j'); await H.sleep(450); console.log('  punch',await st()); } }
+  else { const t=Date.now(); for(let i=0;i<100;i++){ await H.sleep(100); if((await H.ev(S+'.hazards.filter(h=>h.pickup).length'))===0)break; } await H.sleep(100); await H.shot('z_g'+ST); console.log('  gone after',Date.now()-t,'ms',await st()); await H.ev(`(()=>{const s=${S},b=s.bossEnt;s.hitEnemy(b,b.maxHp*0.6,1,false,false);return 1})()`); await H.sleep(1500); console.log('  hit low again:',await st()); } } }

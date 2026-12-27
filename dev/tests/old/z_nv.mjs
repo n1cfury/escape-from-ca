@@ -1,0 +1,10 @@
+const S=`EFCA.scene.getScene('Stage')`;
+export default async function(H){ await H.sleep(1200); await H.ev(`GAME.score=100000;EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:5});1`); await H.sleep(2500);
+ await H.ev(`(()=>{const s=${S};window.L={ent:[],max:0,sp:{},cards:0};const c=s.bossCard;s.bossCard=function(d){L.cards++;return c.call(this,d)};
+ setInterval(()=>{if(!s.scene.isActive())return;s.player.hp=100;L.max=Math.max(L.max,s.aliveCount());const b=s.enemies.find(e=>e.alive);if(b&&!b.l0){b.l0=1;L.ent.push(b.type+(b.x<s.camX+480?' left':' right'))}if(b&&b.type==='taxman'&&b.state==='special')L.sp[b.ck+':'+b.sp]=1},30);return 1})()`);
+ for(const at of [260,1000,1800,2600]){ await H.ev(`(()=>{const s=${S};s.camX=${at};s.player.x=${at}+450;s.player.y=430;s.player.state='idle';return 1})()`); await H.sleep(1500); await H.shot('z_e'+at); await H.sleep(800); await H.ev(`(()=>{const s=${S},b=s.enemies.find(e=>e.alive);b.closed=false;s.hitEnemy(b,9999,1,true,true);return 1})()`); await H.sleep(2600); }
+ await H.ev(`(()=>{const s=${S};s.camX=3440;s.player.x=3890;s.player.state='idle';return 1})()`); await H.sleep(700); for(let i=0;i<40&&!(await H.ev(S+'.cut&&'+S+'.cut.li>=0'));i++)await H.sleep(100); await H.tap('k'); await H.sleep(1500);
+ const hit=()=>H.ev(`${S}.hitEnemy(${S}.bossEnt,9999,1,false,false);1`); await hit(); console.log('after 9999: hp',await H.ev(S+'.bossEnt.hp'),await H.ev(S+'.bossEnt.ck'));
+ for(let i=0;i<60&&(await H.ev(S+'.bossEnt.ck'))!=='lizard';i++)await H.sleep(100); await H.sleep(250); await H.shot('z_liz'); 
+ const t=Date.now();let sh=0;const f0=await H.ev('GAME.score');while(Date.now()-t<16000){ if(!sh&&await H.ev(`(()=>{const b=${S}.bossEnt;return b.state==='special'&&b.sp==='tongue'&&b.ph===1&&b.t>90&&b.t<260})()`)){sh=1;await H.shot('z_tongue');} await H.sleep(30);} console.log('fund',f0,'->',await H.ev('GAME.score'),await H.ev('JSON.stringify(L)'));
+ await hit(); for(let i=0;i<40;i++){await H.sleep(300);if(!(await H.ev(S+'.scene.isActive()')))break;} console.log('->',await H.ev(`EFCA.scene.getScenes(true).map(s=>s.scene.key).join()`)); }

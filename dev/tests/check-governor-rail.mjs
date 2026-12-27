@@ -1,0 +1,9 @@
+const S=`EFCA.scene.getScene('Boss')`;
+export default async function(H){ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Boss');1`); await H.sleep(5000);
+ await H.ev(`(()=>{const s=${S};window.L={g:[],said:{},max:0,ent:{}};const y=s.say;s.say=function(e,t,c){L.said[t]=(L.said[t]||0)+1;return y.call(this,e,t,c)};const o=s.summonPair;s.summonPair=function(e){const n=s.enemies.length;o.call(this,e);L.g.push(s.enemies.slice(n).map(q=>q.type).join('+')+' nar'+s.items.length)};
+ setInterval(()=>{if(!s.scene.isActive())return;s.player.hp=100;L.max=Math.max(L.max,s.aliveCount());for(const e of s.enemies)if(e!==s.gov&&e.alive){if(e.entered)L.ent[e.type]=1;e.b0=e.b0||performance.now();if(performance.now()-e.b0>6000)s.hitEnemy(e,999,1,true,true)}},40);return 1})()`);
+ await H.ev(`${S}.hitEnemy(${S}.gov,230,1,false,false);1`); await H.sleep(1300); await H.shot('v_g1'); await H.sleep(2500); await H.shot('v_g2'); await H.sleep(26000);
+ for(let i=0;i<20&&(await H.ev(S+'.gov.phase'))<3;i++){await H.ev(`${S}.hitEnemy(${S}.gov,400,1,false,false);1`);await H.sleep(500);} await H.sleep(12000);
+ console.log('GOV',await H.ev('JSON.stringify(L)'));
+ console.log('draws',await H.ev(`(()=>{const s=${S},se=s.spawnEnemy,si=s.spawnItem;let cur=[],bad=0,seen={},nz=0;s.spawnEnemy=k=>{cur.push(k)};s.spawnItem=()=>{nz++};let z=0;for(let i=0;i<1000;i++){cur=[];StageScene.prototype.summonPair.call(s,s.gov);cur.forEach(k=>seen[k]=1);if(cur.includes('zombie'))z++;if(cur.length!==3||new Set(cur).size!==3||cur.filter(k=>ENEMIES[k].proj).length>1)bad++}s.spawnEnemy=se;s.spawnItem=si;return JSON.stringify({bad,types:Object.keys(seen).length,z,nz})})()`));
+ for(let i=0;i<10&&(await H.ev(S+'.gov.alive'));i++){await H.ev(`${S}.hitEnemy(${S}.gov,9999,1,false,false);1`);await H.sleep(200);} for(let i=0;i<35;i++){await H.sleep(300);if(!(await H.ev(S+'.scene.isActive()')))break;} console.log('->',await H.ev(`EFCA.scene.getScenes(true).map(s=>s.scene.key+(s.to??'')).join()`)); }

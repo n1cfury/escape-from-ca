@@ -1,0 +1,3 @@
+export default async function(H){ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:3});1`); await H.sleep(1500);
+ await H.ev(`(()=>{const s=EFCA.scene.getScene('Stage');s.scene.pause();s.add.rectangle(s.camX+480,270,960,540,0x506070).setDepth(9000);['tourist','lobbyist','consultant','winemom','winemomBlue','winemomPurple'].forEach((c,i)=>['idle','windup','punch2'].forEach((p,j)=>s.add.image(s.camX+90+i*155,170+j*172,c+'_'+p).setOrigin(.5,1).setScale(3).setDepth(9001)));return 1})()`); await H.sleep(500); await H.shot('v_look');
+ const r=await H.ev(`(()=>{const s=EFCA.scene.getScene('Stage'),c={};for(let i=0;i<300;i++){const e=s.spawnEnemy('winemom',1);c[e.ck]=(c[e.ck]||0)+1}return JSON.stringify(c)})()`); console.log('HAIR',r); }

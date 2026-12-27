@@ -1,0 +1,6 @@
+const S=`EFCA.scene.getScene('Stage')`;
+export default async function(H){ await H.sleep(1200);
+ for(const [st,w] of [[0,4],[5,1]]){ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:${st}});1`); await H.sleep(1500);
+  await H.ev(`(()=>{const s=${S};window.L={said:0,ipa:0,max:0};if(!s.y0){s.y0=1;const y=s.say;s.say=function(e,t,c){if(/MICROBREW\\?!/.test(t))L.said++;return y.call(this,e,t,c)}}s.waymos=[];s.waveIdx=${w};s.camX=s.cfg.waves[${w}].at;s.player.x=s.camX+450;clearInterval(window.I);window.I=setInterval(()=>{if(!s.scene.isActive())return;s.player.hp=100;L.max=Math.max(L.max,s.aliveCount());for(const e of s.enemies)if(!e.boss&&e.alive){if(!e.b){e.b=performance.now();if(e.type==='ipabro')L.ipa++}else if(performance.now()-e.b>4000)s.hitEnemy(e,999,1,true,true)}},50);return 1})()`);
+  for(let i=0;i<220;i++){await H.sleep(100);if(await H.ev('L.ipa')>1)break;} await H.sleep(700); await H.shot('y_z'+st); await H.sleep(9000);
+  console.log('stage',st+1,await H.ev('JSON.stringify(L)'),await H.ev(S+'.bossEnt.name')); await H.ev(`(()=>{const s=${S};s.hitEnemy(s.bossEnt,9999,1,true,true);return 1})()`); await H.sleep(2500); console.log(' after KO alive',await H.ev(S+'.aliveCount()'),'locked',await H.ev(S+'.locked')); } }
