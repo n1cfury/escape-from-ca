@@ -43,3 +43,7 @@ Run one test: `cd dev/tests && node drive.mjs ./check-narcan.mjs`
 | `check-nevada-taco.mjs`, `check-narcan.mjs`, `check-zonie-summon.mjs`, `check-characters.mjs` | What the name says | |
 
 Tests running at the same time each need their own `PORT`, for example `PORT=9801`.
+
+## License
+
+[MIT](LICENSE)
