@@ -1,5 +1,5 @@
 const S=`EFCA.scene.getScene('Boss')`;
-export default async function(H){ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Boss');1`); await H.sleep(5000);
+export default async function(H){ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Boss');1`); await H.sleep(9000);
  await H.ev(`(()=>{const s=${S};window.L={g:[],said:{},max:0,ent:{}};const y=s.say;s.say=function(e,t,c){L.said[t]=(L.said[t]||0)+1;return y.call(this,e,t,c)};const o=s.summonPair;s.summonPair=function(e){const n=s.enemies.length;o.call(this,e);L.g.push(s.enemies.slice(n).map(q=>q.type).join('+')+' nar'+s.items.length)};
  setInterval(()=>{if(!s.scene.isActive())return;s.player.hp=100;L.max=Math.max(L.max,s.aliveCount());for(const e of s.enemies)if(e!==s.gov&&e.alive){if(e.entered)L.ent[e.type]=1;e.b0=e.b0||performance.now();if(performance.now()-e.b0>6000)s.hitEnemy(e,999,1,true,true)}},40);return 1})()`);
  await H.ev(`${S}.hitEnemy(${S}.gov,230,1,false,false);1`); await H.sleep(1300); await H.shot('v_g1'); await H.sleep(2500); await H.shot('v_g2'); await H.sleep(26000);

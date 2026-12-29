@@ -54,11 +54,11 @@ const STAGES = [
            {x:3500,type:'cart'},{x:3585,type:'tent'},{x:3680,type:'tent2'}],
     props:[{x:560,y:410,type:'cooler',drop:'smoothie'},{x:1100,y:470,type:'trash',drop:'receipt'},{x:1500,y:400,type:'cooler',drop:'taco'},
            {x:1950,y:480,type:'meter',drop:'coin'},{x:2450,y:410,type:'trash',drop:'burrito'},{x:3000,y:470,type:'cooler',drop:'taco'},
-           {x:3400,y:400,type:'newsbox',drop:'lease'},{x:4240,y:470,type:'cooler',drop:'caliburrito'},{x:2050,y:430,type:'trash',drop:'narcan'}],
+           {x:3400,y:400,type:'newsbox',drop:'lease'},{x:4240,y:470,type:'cooler',drop:'caliburrito'},{x:2050,y:430,type:'trash',drop:'narcan'},{x:3180,y:420,type:'trash',drop:'narcan'}],
     waves:[ {at:260,  enemies:['tourist','sunburn','tourist<']},
-            {at:1000, enemies:['sunburn','tourist<','shutterbug','tourist','ipabro']},
-            {at:1800, enemies:['tourist','ipabro<','shutterbug<','sunburn','tourist','sunburn<','zombie']},
-            {at:2700, enemies:['ipabro','sunburn<','tourist','ipabro<','sunburn','zombie','shutterbug']},
+            {at:1000, enemies:['sunburn','tourist<','shutterbug','transplant','ipabro']},
+            {at:1800, enemies:['tourist','ipabro<','shutterbug<','sunburn','transplant','sunburn<','zombie']},
+            {at:2700, enemies:['ipabro','sunburn<','tourist','ipabro<','transplant','zombie','shutterbug']},
             {at:3440, boss:'zonie', enemies:['tourist','sunburn<']} ] },
 
   { key:'la', goal:"LOS ANGELES DMV: CLOSED. ALSO ON FIRE. KEEP GOING NORTH.",
@@ -85,11 +85,11 @@ const STAGES = [
     props:[{x:600,y:420,type:'crate',drop:'smoothie'},{x:1150,y:480,type:'cone',drop:'receipt'},{x:1700,y:390,type:'trash',drop:'burrito'},
            {x:2400,y:460,type:'crate',drop:'coin'},{x:3000,y:400,type:'trash',drop:'toast'},{x:3500,y:480,type:'crate',drop:'burrito'},
            {x:4200,y:420,type:'newsbox',drop:'lease'},
-           {x:1400,y:430,type:'trash',drop:'taco'},{x:2700,y:410,type:'crate',drop:'taco'},{x:4440,y:470,type:'crate',drop:'caliburrito'},{x:1880,y:470,type:'trash',drop:'narcan'}],
+           {x:1400,y:430,type:'trash',drop:'taco'},{x:2700,y:410,type:'crate',drop:'taco'},{x:4440,y:470,type:'crate',drop:'caliburrito'},{x:1880,y:470,type:'trash',drop:'narcan'},{x:2230,y:410,type:'trash',drop:'narcan'}],
     waves:[ {at:280,  enemies:['gang','influencer','gang<']},
-            {at:1100, enemies:['rager','gang','steve','gang2<','influencer','gang','zombie']},
-            {at:2000, enemies:['influencer','steve<','rager','gang2','gang<','zombie','steve']},
-            {at:2900, enemies:['gang2','rager<','steve','gang','gang2<','influencer','steve<']},
+            {at:1100, enemies:['rager','gang','steve','gang2<','influencer','transplant','zombie']},
+            {at:2000, enemies:['influencer','steve<','rager','gang2','transplant<','zombie','steve']},
+            {at:2900, enemies:['gang2','rager<','steve','transplant','gang2<','influencer','steve<']},
             {at:3640, boss:'showrunner', pickup:'sugar', enemies:['gang','influencer<']} ] },
 
   { key:'sf', goal:"SAN FRANCISCO DMV: REPLACED BY AN APP. THE APP IS DOWN.",
@@ -115,7 +115,8 @@ const STAGES = [
            {x:2150,y:490,type:'trash',drop:'narcan'},{x:2520,y:404,type:'trash',drop:'burrito'},{x:3300,y:462,type:'newsbox',drop:'toast'},
            {x:3880,y:420,type:'trash',drop:'lease'},
            {x:1240,y:440,type:'newsbox',drop:'taco'},{x:2960,y:400,type:'trash',drop:'taco'},{x:4240,y:470,type:'trash',drop:'caliburrito'},
-           {x:740,y:450,type:'trash',drop:'narcan'},{x:1700,y:460,type:'newsbox',drop:'narcan'},{x:2820,y:480,type:'trash',drop:'narcan'},{x:3500,y:410,type:'newsbox',drop:'narcan'}],
+           {x:740,y:450,type:'trash',drop:'narcan'},{x:1700,y:460,type:'newsbox',drop:'narcan'},{x:2820,y:480,type:'trash',drop:'narcan'},{x:3500,y:410,type:'newsbox',drop:'narcan'},
+           {x:2340,y:420,type:'newsbox',drop:'narcan'},{x:3120,y:470,type:'newsbox',drop:'narcan'}],
     waves:[ {at:260,  enemies:['zombie','techbro','zombie<']},
             {at:1000, enemies:['goblin','goblin<','winemom','techbro','zombie','goblin']},
             {at:1800, enemies:['techbro','zombie<','winemom','goblin','zombie','winemom<']},
@@ -123,7 +124,7 @@ const STAGES = [
             {at:3440, boss:'vc', pickup:'appidea', enemies:['techbro','goblin<']} ] },
 
   { key:'cv', goal:"DMV HEADQUARTERS. HANK'S APPOINTMENT WAS AT 9 AM.", outro:'license',
-    name:'SACRAMENTO', mapLabel:'SACRAMENTO', length:4000, car:'uninsured', waymos:[ {wave:2, delay:5000, dir:-1} ], extraZombies:[1,4],   // that many more zombies, picked at random every visit
+    name:'SACRAMENTO', mapLabel:'SACRAMENTO', length:4000, car:'uninsured', waymos:[ {wave:2, delay:5000, dir:-1} ],
     song:3, weather:'dust', mapPos:[372,201],
     tagline:"80% OF THE WORLD'S ALMONDS. 100% OF ITS PAPERWORK.",
     heroLine:'"SACRAMENTO: WHERE GOOD IDEAS GO TO GET A 600-PAGE IMPACT REPORT."',
@@ -140,10 +141,10 @@ const STAGES = [
     props:[{x:560,y:410,type:'barrel',drop:'almonds'},{x:1200,y:470,type:'crate',drop:'receipt'},{x:1800,y:400,type:'barrel',drop:'burrito'},
            {x:2500,y:480,type:'crate',drop:'almonds'},{x:3200,y:420,type:'barrel',drop:'lease'},
            {x:1500,y:440,type:'crate',drop:'taco'},{x:2850,y:410,type:'barrel',drop:'taco'},{x:3800,y:470,type:'crate',drop:'caliburrito'},
-           {x:2200,y:470,type:'barrel',drop:'narcan'},{x:2680,y:440,type:'crate',drop:'narcan'}],
+           {x:2200,y:470,type:'barrel',drop:'narcan'},{x:2680,y:440,type:'crate',drop:'narcan'},{x:1340,y:410,type:'barrel',drop:'narcan'}],
     waves:[ {at:260,  enemies:['clerk','lobbyist','clerk<']},
-            {at:1000, enemies:['lobbyist','clerk','winemom','lobbyist<','gang','clerk']},
-            {at:1800, enemies:['clerk','lobbyist<','winemom','gang2','lobbyist','winemom<']},
+            {at:1000, enemies:['lobbyist','clerk','winemom','zombie','lobbyist<','gang','clerk']},
+            {at:1800, enemies:['clerk','lobbyist<','winemom','gang2','zombie<','lobbyist','winemom<']},
             {at:2500, enemies:['lobbyist','winemom<','clerk','gang2','clerk<','winemom','zombie']},
             {at:3040, boss:'supervisor', enemies:['clerk','clerk<']} ] },
 
@@ -161,7 +162,7 @@ const STAGES = [
     props:[{x:620,y:420,type:'crate',drop:'smoothie'},{x:1300,y:470,type:'barrel',drop:'burrito'},{x:2000,y:400,type:'cone',drop:'coin'},
            {x:2650,y:480,type:'crate',drop:'toast'},{x:3300,y:420,type:'barrel',drop:'burrito'},
            {x:1650,y:440,type:'crate',drop:'taco'},{x:2300,y:470,type:'barrel',drop:'taco'},{x:3800,y:470,type:'crate',drop:'caliburrito'},
-           {x:900,y:470,type:'crate',drop:'narcan'},{x:1480,y:400,type:'barrel',drop:'narcan'},{x:2480,y:430,type:'crate',drop:'narcan'},{x:3000,y:450,type:'barrel',drop:'narcan'}],
+           {x:900,y:470,type:'crate',drop:'receipt'},{x:1480,y:400,type:'barrel',drop:'narcan'},{x:2480,y:430,type:'crate',drop:'coin'},{x:3000,y:450,type:'barrel',drop:'narcan'}],
     waves:[ {at:260,  enemies:['consultant','lobbyist','consultant<']},
             {at:1000, enemies:['consultant','zombie','lobbyist<','clerk','consultant']},
             {at:1800, enemies:['techbro','influencer<','consultant','rager','gang2<','consultant']},
@@ -186,10 +187,10 @@ const STAGES = [
     decor:[{x:420,type:'cone'},{x:640,type:'car'},{x:980,type:'barrier'},{x:1260,type:'car'},{x:1720,type:'cone'},{x:2200,type:'car'},{x:2660,type:'cart'},{x:3160,type:'car'},{x:3710,type:'tumble'},{x:4110,type:'car'},{x:4660,type:'cone'},{x:5010,type:'barrier'}],
     props:[{x:470,y:400,type:'barrel',drop:'narcan'},{x:760,y:470,type:'crate',drop:'taco'},{x:1060,y:410,type:'crate',drop:'burrito'},
            {x:1580,y:410,type:'crate',drop:'burrito'},{x:2110,y:470,type:'barrel',drop:'coin'},{x:2460,y:400,type:'crate',drop:'taco'},
-           {x:3010,y:470,type:'barrel',drop:'burrito'},{x:2900,y:400,type:'barrel',drop:'narcan'},{x:3090,y:410,type:'crate',drop:'taco'},{x:3310,y:410,type:'crate',drop:'lease'},{x:3810,y:480,type:'crate',drop:'taco'},
+           {x:3010,y:470,type:'barrel',drop:'burrito'},{x:2900,y:400,type:'barrel',drop:'coin'},{x:3090,y:410,type:'crate',drop:'taco'},{x:3310,y:410,type:'crate',drop:'lease'},{x:3810,y:480,type:'crate',drop:'taco'},
            {x:4340,y:430,type:'crate',drop:'caliburrito'},{x:5080,y:400,type:'barrel',drop:'burrito'}],
     // first screen: one of every regular enemy (never more than 6 at once), then the bosses
-    waves:[ {at:260,  enemies:['tourist','techbro','lobbyist','goblin','influencer','gang','clerk','sunburn','zombie','consultant','ipabro','rager','shutterbug','steve','gang2','winemom','extra']},
+    waves:[ {at:260,  enemies:['tourist','techbro','lobbyist','goblin','influencer','gang','clerk','sunburn','zombie','consultant','ipabro','rager','shutterbug','steve','gang2','winemom','transplant','extra']},
             {at:1220, boss:'zonie', hpMul:0.6, enemies:[], from:'right', line:"I'M ESCAPING CA TOO! PARKING COST MORE THAN THE HOTEL!",
              quips:["I'M ESCAPING TOO!",'I WAS IN LINE FIRST!',"ARIZONA'S THAT WAY!"]},
             {at:1960, boss:'showrunner', hpMul:0.6, pickup:'sugar', enemies:[], moves:['shout','pivot','lights','summon'], from:'left', line:"I'M ESCAPING CA TOO! WE SHOOT EVERYTHING IN GEORGIA NOW!",
@@ -229,6 +230,8 @@ const STORY = {
     ['gov','WAS.'] ]},
 };
 
+// Narcan is one dose per zombie: keep a stage's 'narcan' props equal to its 'zombie' entries, on the same screens.
+// Zombies a boss summons bring their own dose.
 // Stages run in the order listed above. "waymos" schedules that stage's drive-throughs: wave = wave index it
 // arrives in (0 = first, the boss wave is last), delay = ms into that wave,
 // dir = 1 drives right, -1 drives left.
@@ -247,6 +250,9 @@ const ENEMIES = {
               quips:["DON'T TOUCH MY SHOULDERS!",'I THOUGHT IT WAS CLOUDY!','OH NO, 69 DEGREES IS TOO COLD!','HOW DO I GET TO THE BEACH?','DOES THE TROLLEY GO TO OLD TOWN?','WHY IS THE OCEAN SO COLD?']},
   shutterbug:{name:'SHUTTERBUG', hp:30, speed:1.4, dmg:4, reach:46, windup:360, cd:1300, score:300, special:'ringlight', flashLine:'SAY CHEESE!',
               quips:['CAN YOU TAKE OUR PICTURE?','ONE MORE! I BLINKED!','CAN YOU TELL ME HOW TO GET TO THE BEACH?','IS THAT A REAL SEAL?','IS THIS OLD TOWN? IT LOOKS NEW!']},
+  transplant:{name:'TRANSPLANT', hp:42, speed:1.5, dmg:7, reach:54, windup:430, cd:1200, score:250,   // {state} = the state this one moved from
+              hello:'I JUST MOVED HERE FROM {state}!', swingLine:['HELP ME MOVE!',"IT'S MARKED FRAGILE!"],
+              quips:['I JUST MOVED HERE FROM {state}!','I JUST MOVED HERE FROM {state}!','IN {state} THIS APARTMENT WAS $600!',"WE DIDN'T HAVE THIS IN {state}!",'PEOPLE ARE NICER IN {state}!']},
   zombie:    {name:'FENTANYL ZOMBIE', hp:70, speed:0.75, dmg:8, reach:52, windup:600, cd:1500, score:300, special:'lunge', retreat:0.05,
               quips:['...BRAINS? NAH...','*SHAMBLES*','HNNNGGH']},
   techbro:   {name:'SCOOTER BRO', hp:36, speed:1.9, dmg:6, reach:50, windup:360, cd:1100, score:250, special:'charge', chargeLine:'DISRUPT!', allyDmg:12,
@@ -274,6 +280,7 @@ const ENEMIES = {
               throwLine:['THIS IS FROM NAPA!','THIS IS FROM NAPA!',"IT'S A CRISP ROSE!"], quips:["IT'S FIVE O'CLOCK IN SONOMA!","MOMMY'S TALKING!",'I NEED TO SPEAK TO YOUR MANAGER!','THE KIDS ARE AT SOCCER!']},
   extra:     {name:'EXTRA', hp:16, speed:1.9, dmg:4, reach:46, windup:320, cd:900, score:100, quips:['RHUBARB RHUBARB','(MUMBLING)','IS THIS UNION?']},
 };
+const HOME_STATES = ['ALABAMA','ALASKA','ARIZONA','ARKANSAS','COLORADO','CONNECTICUT','DELAWARE','FLORIDA','GEORGIA','HAWAII','IDAHO','ILLINOIS','INDIANA','IOWA','KANSAS','KENTUCKY','LOUISIANA','MAINE','MARYLAND','MASSACHUSETTS','MICHIGAN','MINNESOTA','MISSISSIPPI','MISSOURI','MONTANA','NEBRASKA','NEVADA','NEW HAMPSHIRE','NEW JERSEY','NEW MEXICO','NEW YORK','NORTH CAROLINA','NORTH DAKOTA','OHIO','OKLAHOMA','OREGON','PENNSYLVANIA','RHODE ISLAND','SOUTH CAROLINA','SOUTH DAKOTA','TENNESSEE','TEXAS','UTAH','VERMONT','VIRGINIA','WASHINGTON','WEST VIRGINIA','WISCONSIN','WYOMING'];   // every state but California
 // Bosses. "moves" are special attacks picked at random when off cooldown.
 // "drivers": under that share of his health, a car comes through a random lane every so many ms; selfDmg is what it does to him.
 const BOSSES = {
@@ -516,6 +523,7 @@ const CHARS = {
   clerk:     {skin:0xd4a27f, hair:0x6a4a2a, hairStyle:'bun', shirt:0x9aa58a, pants:0x50505a, shoes:0x3a3a3a, acc:['glasses','lanyard']},
   consultant:{skin:0xf0c090, hair:0x333333, hairStyle:'short', shirt:0x4a6a9a, pants:0x3a3a3a, shoes:0x5a3a1a, acc:['hivis','hardhat','clipboard']},
   tourist:   {skin:0xf0c8a0, hair:0x8a6a4a, hairStyle:'short', shirt:0x3fb8b0, pants:0xc8b080, shoes:0x7a5230, shorts:true, acc:['hawaiian','sunhat','camera','socks','map']},
+  transplant:{skin:0xe8b890, hair:0x5a3418, hairStyle:'cap', capc:0xf0a020, shirt:0x2f8a5a, pants:0x3a5a90, shoes:0xe8e8e8, acc:['puffer','movebox']},
   sunburn:   {skin:0xe8604a, hair:0xe8d080, hairStyle:'short', shirt:0xe8604a, sleeveless:true, pants:0x2a8ad0, shoes:0xf0d040, shorts:true, acc:['tube','sunglasses','nosezinc']},
   shutterbug:{skin:0xd8a478, hair:0x4a2a1a, hairStyle:'long', shirt:0xffd84a, pants:0xf4f4f4, shoes:0xd04a7a, shorts:true, acc:['hawaiian','sunhat','bigcam']},
   zonie:     {skin:0xc8724a, hair:0xe8e8e8, hairStyle:'cap', capc:0xffffff, shirt:0xe0401c, pants:0xe8dcc0, shoes:0xffffff, shorts:true, wide:true, acc:['hawaiian','sunglasses','moustache','belt','socks','club']},
@@ -532,6 +540,7 @@ const CHARS = {
   lizard:    {skin:0x4f9e3c, hair:0x2f6e24, hairStyle:'crest', shirt:0x4f9e3c, sleeveless:true, belly:0xcfd67a, pants:0x34447a, shoes:0x3a6a2a, acc:['tail','slitEye','scales','belly','torn']},
 };
 const POSES = ['idle','walk1','walk2','punch1','punch2','kick','jump','jkick','hurt','windup','grab','special','crouch'];
+const EXTRA_POSES = {governor:['land']};   // superhero landing
 
 function drawFigure(g, s, pose){
   const O = s.wide ? 24 : 8, A = s.acc || [];   // wide = extra canvas either side for long weapons
@@ -550,6 +559,7 @@ function drawFigure(g, s, pose){
     case 'grab': aF='grab'; aB='grab'; bx=1; legs='wide'; break;
     case 'special': aF='spread'; aB='spread'; legs='wide'; break;
     case 'crouch': legs='crouch'; by=7; aF='guard'; break;
+    case 'land': legs='land'; by=12; bx=1; hx=1; aF='slam'; aB='wing'; break;
   }
   if (A.includes('zombieArms') && (pose==='idle'||pose==='walk1'||pose==='walk2')){ aF='grab'; aB='grab'; }
   if (s.glide && ['walk1','walk2','wide','lunge'].includes(legs)) legs='stand';
@@ -566,6 +576,8 @@ function drawFigure(g, s, pose){
       case 'up': R(sx,sy-4,3,5,c1); R(sx,sy-8,3,4,c2); break;
       case 'flail': R(sx-2,sy-5,3,6,c1); R(sx-4,sy-8,3,4,c2); break;
       case 'windup': R(sx-6,sy-2,7,3,c1); R(sx-9,sy-4,4,5,c2); break;
+      case 'slam': R(sx+1,sy+1,4,8,c1); R(sx+3,sy+9,4,9,c1); R(sx+2,sy+17,6,5,c2); break;
+      case 'wing': R(sx-4,sy-3,6,4,c1); R(sx-9,sy-7,6,4,c1); R(sx-12,sy-11,4,5,c2); break;
       case 'grab': R(sx+1,sy+2,6,3,c1); R(sx+7,sy+2,6,3,c2); break;
       case 'spread': if (back){ R(sx-9,sy-2,10,3,c1); R(sx-12,sy-4,4,5,c2); } else { R(sx+1,sy-2,10,3,c1); R(sx+11,sy-4,4,5,c2); } break;
     }
@@ -583,6 +595,7 @@ function drawFigure(g, s, pose){
     case 'kick': leg(10,27,18,p2); R(18,25,13,5,pants); R(30,22,4,8,shoe); break;
     case 'tuck': leg(11,27,9,p2); R(17,27,4,5,pants); R(17,31,7,4,pants); R(23,31,3,7,shoe); break;
     case 'flykick': leg(10,27,8,p2); R(18,27,12,5,pants); R(29,25,5,8,shoe); break;
+    case 'land': R(6,39,10,5,p2); R(2,43,9,3,p2); R(0,43,3,5,shoe); R(15,37,9,4,pants); R(21,39,4,6,pants); R(20,45,7,3,shoe); break;
     case 'crouch': R(10,34,5,11,p2); R(9,45,6,3,shoe); R(17,34,7,5,pants); R(20,38,4,7,pants); R(19,45,6,3,shoe); break;
   }
   const tx=11+bx, ty=13+by;
@@ -591,6 +604,7 @@ function drawFigure(g, s, pose){
   R(tx,ty+13,10,1,shade(pants,0.55));
   if (A.includes('vest')){ R(tx,ty,10,13,s.vest); R(tx+7,ty,2,13,shirt); R(tx,ty,2,13,shade(s.vest,0.7)); }
   if (A.includes('flannel')){ for (let i=0;i<5;i++) R(tx,ty+i*3,10,1,shade(shirt,0.6)); R(tx+7,ty,2,13,0x222222); }
+  if (A.includes('puffer')){ for (let i=0;i<4;i++) R(tx,ty+2+i*3,10,1,sh2); R(tx+7,ty,1,13,0xf0e8d0); }
   if (A.includes('suit')){ R(tx+6,ty,3,6,0xf4f4f4); R(tx+5,ty,1,7,shade(shirt,0.6)); }
   if (A.includes('tie')) R(tx+7,ty+1,2,10,s.tie);
   if (A.includes('shine')) R(tx+3,ty+2,1,9,shade(shirt,1.6));
@@ -665,6 +679,10 @@ function drawFigure(g, s, pose){
     if (A.includes('clipboard')){ R(x,y,8,10,0x7a5230); R(x+1,y+1,6,8,0xfff27a); R(x+2,y-1,4,2,0xb0b8c0); R(x+2,y+3,4,1,0x666666); R(x+2,y+5,4,1,0x666666); }
     if (A.includes('briefcase') && aF!=='rest'){ R(x,y+1,11,8,0x6a4020); R(x+3,y-1,5,2,0x333333); R(x,y+4,11,1,0x4a2a10); R(x+5,y+3,2,2,0xd4af37); }
   }
+  if (A.includes('movebox') && ['rest','windup','jab','punch'].includes(aF)){   // moving box, held in front, swung overhead
+    const sw=aF==='jab'||aF==='punch', x=(sw?27:aF==='rest'?19:3)+bx, y=(sw?9:aF==='rest'?16:-1)+by;
+    R(x,y,13,11,0xc08a4a); R(x,y,13,1,0xe0b070); R(x,y+10,13,1,0x8a5a2a); R(x+5,y,3,11,0xe8d8a8); R(x+1,y+5,4,1,0x5a3418); R(x+9,y+5,3,1,0x5a3418);
+    if (aF==='rest') R(x+2,y+8,4,3,skin); }
   if (A.includes('briefcase') && aB==='rest' && aF==='rest'){ R(6+bx,25+by,8,6,0x6a4020); R(8+bx,24+by,4,1,0x333333); }
   if (A.includes('wheel') && aF==='rest'){ g.fillStyle(0x222222,1); g.fillCircle(24+bx+O,24+by,5); g.fillStyle(shirt,1); g.fillCircle(24+bx+O,24+by,3); R(23+bx,23+by,3,2,0x222222); }
   if (A.includes('megaphone') && aF==='rest'){ R(21+bx,20+by,5,4,0xeeeeee); R(26+bx,18+by,3,8,0xd02020); }
@@ -676,7 +694,7 @@ function tex(sc,key,w,h,fn){
   fn(g,R); g.generateTexture(key,w,h); g.destroy();
 }
 function genChars(sc){
-  for (const ck in CHARS) for (const p of POSES){
+  for (const ck in CHARS) for (const p of POSES.concat(EXTRA_POSES[ck]||[])){
     const g = sc.make.graphics({x:0,y:0,add:false}); drawFigure(g,CHARS[ck],p); g.generateTexture(ck+'_'+p,CHARS[ck].wide?80:48,48); g.destroy();
   }
 }
@@ -1120,6 +1138,14 @@ const SPECIALS = {
       const tx = s.isBoss ? e.x : s.camX+W-170;
       if (e.x>tx+4){ e.x-=2.2*dt; e.face=-1; e.walkAnim(dms,true); } else { e.setPose('idle'); e.face = s.player.x>e.x?1:-1; }
       if (e.t>(e.waitMs||2000)) s.endSpecial(e); } },
+  landing: { can:()=>false,   // the Governor's entrance at the rail station: drops out of the sky, fist first
+    update:(s,e,dt,dms)=>{
+      if (e.ph===0){ e.setPose('jump'); e.vz-=0.9*dt; e.z+=e.vz*dt;
+        if (e.z<=0){ e.z=0; e.vz=0; e.ph=1; e.t=0; e.setPose('land'); s.heroLanding(e); } }
+      else if (e.ph===1){ e.setPose('land'); if (e.t>650 && !e.quipped){ e.quipped=true; s.say(e,'THAT LANDING COST $4 BILLION.','#ffe14a'); }
+        if (e.t>2100){ e.ph=2; e.t=0; } }
+      else { e.setPose(e.t<220?'crouch':'idle');
+        if (e.t>420){ e.shield=false; e.sp='wait'; e.waitMs=2700; e.t=0; e.ph=0; s.bossCard(e.def); AudioFX.roar(); } } } },
   lunge: { can:(s,e,adx,ady)=>adx>70&&adx<200&&ady<16&&Math.random()<0.03,
     start:(s,e)=>{ s.say(e,'GRRAAHH','#a6ff7a'); e.tellT=550; AudioFX.groan(); },
     update:(s,e,dt,dms)=>{ const p=s.player;
@@ -1496,8 +1522,6 @@ class StageScene extends Phaser.Scene {
     this.time.paused=false; this.cameras.main.scrollX=0; this.bornAt=this.game.loop.time;
     this.narcan=0; this.cut=null; this.pendingCut=null;
     this.hasZombies=this.cfg.waves.some(w=>w.enemies.some(n=>n.startsWith('zombie')));
-    this.zAdd=[]; if (this.cfg.extraZombies){ const [a,b]=this.cfg.extraZombies, last=this.cfg.waves.length-1;   // spread over the waves before the boss
-      for (let n=Phaser.Math.Between(a,b);n>0;n--){ const w=Phaser.Math.Between(0,last-1); this.zAdd[w]=(this.zAdd[w]||0)+1; } }
     this.waymos=(this.cfg.waymos||[]).map(w=>({...w,t:0,done:false}));
     this.hitstop=0; this.paused=false; this.locked=false; this.waveIdx=0; this.queue=[]; this.spawnT=0;
     this.cleared=false; this.bossEnt=null; this.barEnt=null; this.barT=0; this.goAllowed=false; this.extraN=0; this.lastQuip=0;
@@ -1666,7 +1690,6 @@ class StageScene extends Phaser.Scene {
   }
   startWave(w){
     w.enemies.forEach((s,i)=>{ const left=s.endsWith('<'); this.queue.push({type:left?s.slice(0,-1):s, side:left?-1:(i%3===2?-1:1)}); });
-    for (let n=this.zAdd[this.waveIdx]||0;n>0;n--) this.queue.splice(Phaser.Math.Between(1,this.queue.length),0,{type:'zombie',side:Math.random()<0.5?-1:1});
     this.spawnT=200;
     if (w.boss){
       this.pendingBoss=true; this.bossDone=false; Music.stop();
@@ -1691,13 +1714,15 @@ class StageScene extends Phaser.Scene {
     if (n){   // any regular enemies, all different, at most one of them a thrower
       const c=[]; for (const k of Phaser.Utils.Array.Shuffle(Object.keys(ENEMIES))) if (c.length<n && !(ENEMIES[k].proj && c.some(o=>ENEMIES[o].proj))) c.push(k);
       c.forEach((k,i)=>this.spawnEnemy(k,-1,{x:-50-i*50,y:LANE_TOP+25+i*(LANE_BOT-LANE_TOP-50)/(n-1)}));
-      if (c.includes('zombie')) this.spawnItem('narcan',rnd(150,700),rnd(LANE_TOP+25,LANE_BOT-25));
+      if (c.includes('zombie')) this.dropDose();
       AudioFX.select(); return;
     }
     if (this.isBoss){ this.spawnEnemy(t,-1,{y:LANE_TOP+30}); this.spawnEnemy(t,-1,{x:-140,y:LANE_BOT-30}); }
     else { this.spawnEnemy(t,-1); this.spawnEnemy(t,1); }
+    if (t==='zombie'){ this.dropDose(); this.dropDose(); }
     AudioFX.select();
   }
+  dropDose(){ this.spawnItem('narcan',this.camX+rnd(150,this.isBoss?700:W-150),rnd(LANE_TOP+25,LANE_BOT-25)); }   // one per summoned zombie
   dropPickup(P,b){
     const B=BOSS_PICKUP, x=clamp(b.x+(b.x<this.camX+W/2?1:-1)*320,this.camX+60,this.camX+W-60), y=rnd(LANE_TOP+25,LANE_BOT-25);
     const sh=this.add.image(x,y,'shadow').setAlpha(0.35).setScale(2).setDepth(6), im=this.add.image(x,-60,P.tex).setOrigin(0.5,1).setScale(3).setDepth(100+y);
@@ -1903,6 +1928,7 @@ class StageScene extends Phaser.Scene {
     const e = new Ent(this,ch,x,y,d.scale||3);
     e.def=d; e.type=type; e.hp=e.maxHp=d.hp; e.state='approach'; e.cd=rnd(500,1500); e.face=side<0?1:-1;
     e.slot=this.enemies.length%3; e.yoff=rnd(-70,70); e.ay=rnd(-5,5); e.boss=!!d.boss; e.moveCd=1500; e.moves=d.moves; e.name=d.name;
+    if (type==='transplant') e.home=pick(HOME_STATES);
     if (type==='extra') e.name='EXTRA #'+(++this.extraN);
     this.enemies.push(e); return e;
   }
@@ -1924,6 +1950,7 @@ class StageScene extends Phaser.Scene {
       if (e.x<this.camX-80 || e.x>this.camX+W+80) e.remove=true;
       return; }
     if (d.range && e.z>0 && !['special','down','dead'].includes(e.state)) e.z=Math.max(0,e.z-6*dt);   // knocked out of a hop
+    if (d.hello && e.entered && e.alive && !e.greeted){ e.greeted=true; this.lastQuip=this.time.now; this.say(e,d.hello,'#ffffff'); }
     const dx=p.x-e.x, dy=p.y-e.y, adx=Math.abs(dx), ady=Math.abs(dy);
     const pAvail = !['dead','respawn','down','win'].includes(p.state) && !this.cleared;
     switch(e.state){
@@ -2174,7 +2201,8 @@ class StageScene extends Phaser.Scene {
       this.tweens.add({targets:c,scale:2.4,alpha:0,duration:rnd(300,550),delay:i*40,onComplete:()=>c.destroy()}); }
     this.debris(x,y);
   }
-  say(e,text,color){ const t=this.add.text(e.x,e.y-e.z-e.scale*48-8,text,T(15,color,{wordWrap:{width:250}})).setOrigin(0.5,1).setDepth(3000);
+  say(e,text,color){ if (e.home) text=text.replace('{state}',e.home);
+    const t=this.add.text(e.x,e.y-e.z-e.scale*48-8,text,T(15,color,{wordWrap:{width:250}})).setOrigin(0.5,1).setDepth(3000);
     const m=t.width/2+6; t.x=clamp(t.x,this.camX+m,this.camX+W-m);
     this.tweens.add({targets:t,y:t.y-30,alpha:0,delay:Math.max(650,text.length*50),duration:450,onComplete:()=>t.destroy()}); }
   popup(x,y,text,color){ const t=this.add.text(x,y,text,T(16,color)).setOrigin(0.5).setDepth(3000);
@@ -2217,10 +2245,19 @@ class BossScene extends StageScene {
     Music.stop();
     this.banner('GOVERNOR\'S OFFICE','THE END OF THE LINE (LITERALLY)',2000);
     this.time.delayedCall(1700,()=>{
-      const gv=this.gov=this.spawnEnemy('governor',1,{x:700,y:420});
-      gv.phase=1; gv.minHp=gv.maxHp*0.66-1; gv.state='special'; gv.sp='wait'; gv.waitMs=2700; gv.t=0; gv.face=-1;
-      this.bossEnt=gv; this.bossCard(BOSSES.governor); Music.play(5); AudioFX.roar();
+      const gv=this.gov=this.spawnEnemy('governor',1,{x:782,y:420});   // right behind the podium
+      gv.phase=1; gv.minHp=gv.maxHp*0.66-1; gv.state='special'; gv.sp='landing'; gv.ph=0; gv.t=0; gv.z=700; gv.vz=0; gv.face=-1; gv.shield=true;
+      this.bossEnt=gv; AudioFX.whoosh();
     });
+  }
+  heroLanding(e){   // crater, dust, flying rubble; the podium hops. Harmless, it is only an entrance
+    this.hitstop=140; this.cameras.main.shake(500,0.016); this.cameras.main.flash(120,255,255,255); AudioFX.explode(); AudioFX.heavy(); Music.play(5);
+    const x=e.x-26, y=e.y, c=this.cracks;
+    c.fillStyle(0x6a645a,1); c.fillEllipse(x,y,120,26); c.fillStyle(0x4a443c,1); c.fillEllipse(x,y,78,15); c.lineStyle(3,0x4a443c,1);
+    for (let i=0;i<9;i++){ const a=i/9*Math.PI*2+0.2; let px=x+Math.cos(a)*50, py=y+Math.sin(a)*11; for (let k=0;k<3;k++){ const nx=px+Math.cos(a)*rnd(12,26), ny=py+Math.sin(a)*rnd(5,11)+rnd(-3,3); c.lineBetween(px,py,nx,ny); px=nx; py=ny; } }
+    this.dust(x-50,y,10); this.dust(x+50,y,10); this.debris(x,y-10); this.debris(x,y-10);
+    const g=this.add.ellipse(x,y,60,16).setStrokeStyle(6,0xffe14a).setDepth(99+y); this.tweens.add({targets:g,scaleX:6,scaleY:5,alpha:0,duration:480,onComplete:()=>g.destroy()});
+    this.tweens.add({targets:this.podium,y:this.podium.y-34,angle:-9,duration:150,yoyo:true,ease:'Quad.out'});
   }
   stageLogic(dt,dms){
     const gv=this.gov; if (!gv) return;

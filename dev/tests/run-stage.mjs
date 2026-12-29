@@ -1,7 +1,9 @@
 // real waves + live AI. Each enemy lives >=6s, boss >=14s; logs Waymos, speech, enemy count, next screen
 const S=`EFCA.scene.getScene('Stage')`, N=+process.env.STAGE;
 export default async function(H){await H.sleep(1500);
- await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:${N}});1`); await H.sleep(700);
+ await H.ev(`EFCA.scene.getScenes(true)[0].scene.start('Stage',{stage:${N}});1`);
+ for(let i=0;i<100&&!(await H.ev(`EFCA.scene.isActive('Stage')`));i++) await H.sleep(100);   // a busy computer loads slowly
+ await H.sleep(700);
  await H.ev(`(()=>{const s=${S};window.L={w:[],say:{},max:0,sp:{},boss:0,types:{},z:0};
   const o=s.spawnWaymo;s.spawnWaymo=function(d){const r={wave:s.waveIdx,dir:d,boss:!!(s.bossEnt&&s.bossEnt.alive),hp0:s.bossEnt&&s.bossEnt.hp};L.w.push(r);return o.call(this,d)};
   const y=s.say;s.say=function(e,t,c){if(e!==s.player)L.say[t]=(L.say[t]||0)+1;return y.call(this,e,t,c)};

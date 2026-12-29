@@ -1,5 +1,9 @@
 # ESCAPE FROM CA
 
+![Title screen: Escape From CA, with Hank on the left and a shadowy lizard on the right](images/title-screen.png)
+
+![Hank fighting tourists, an IPA Bro and a Transplant in San Diego](images/san-diego-fight.png)
+
 **To play or share:** `escape-from-ca.html` is the whole game. Send that one file and double-click it to play. It loads Phaser from a CDN, so it needs an internet connection.
 
 Controls: arrows/WASD move, J punch, K jump, L special, P or Return pause. Up Up Down Down on the title screen opens stage select.
@@ -32,6 +36,10 @@ Run one test: `cd dev/tests && node drive.mjs ./check-narcan.mjs`
 | `check-supervisor-cars.mjs` | The Supervisor's uninsured drivers | `ST=3 W=4` or `ST=5 W=4` |
 | `check-boss-pickups.mjs` | Booger sugar / new app idea | `STAGE=1` or `2` |
 | `check-nevada-helpers.mjs` | Showrunner and VC helpers in Nevada | `W=2` or `3` |
+| `check-zombie-narcan-ratio.mjs` | One narcan per zombie in every stage | |
+| `check-transplant.mjs` | The Transplant's lines, states and poses | |
+| `check-governor-landing.mjs` | The Governor's superhero landing | |
+| `readme-shots.mjs` | Takes new README pictures (saved in `screenshots/`; the ones above are in `images/`) | `STAGE=0` to `5` |
 | `check-nevada-taco.mjs`, `check-narcan.mjs`, `check-zonie-summon.mjs`, `check-characters.mjs` | What the name says | |
 
 Tests running at the same time each need their own `PORT`, for example `PORT=9801`.
