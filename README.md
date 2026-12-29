@@ -10,6 +10,8 @@ Controls: arrows/WASD move, J punch, K jump, L special, P or Return pause. Up Up
 
 Stages, enemies, bosses and items are plain data objects at the top of the file.
 
+**Want to make your own version?** Fork it and read [dev/MODDING.md](dev/MODDING.md). It explains how the code is organized, with examples for adding enemies, moves, items and stages.
+
 ## dev/ (not needed to play)
 
 | Folder | What's in it |
@@ -39,6 +41,7 @@ Run one test: `cd dev/tests && node drive.mjs ./check-narcan.mjs`
 | `check-zombie-narcan-ratio.mjs` | One narcan per zombie in every stage | |
 | `check-transplant.mjs` | The Transplant's lines, states and poses | |
 | `check-governor-landing.mjs` | The Governor's superhero landing | |
+| `check-modding-guide.mjs` | The examples in `MODDING.md` work | `GAME=dev/tmp/guide.html` (made by `make-guide-game.mjs`) |
 | `readme-shots.mjs` | Takes new README pictures (saved in `screenshots/`; the ones above are in `images/`) | `STAGE=0` to `5` |
 | `check-nevada-taco.mjs`, `check-narcan.mjs`, `check-zonie-summon.mjs`, `check-characters.mjs` | What the name says | |
 

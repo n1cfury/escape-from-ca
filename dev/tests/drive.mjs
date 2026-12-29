@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const at = rel => fileURLToPath(new URL(rel, import.meta.url));
 const SHOTS = at('../screenshots');
-const GAME = new URL('../../escape-from-ca.html', import.meta.url).href;
+const GAME = new URL('../../' + (process.env.GAME || 'escape-from-ca.html'), import.meta.url).href;   // GAME = another file in this folder
 const PORT = +(process.env.PORT||9333);
 const PROFILE = at('../tmp/chrome-' + PORT);   // deleted again when the test ends
 mkdirSync(SHOTS, { recursive: true }); mkdirSync(PROFILE, { recursive: true });
